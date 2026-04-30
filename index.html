@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABIX Purificadora - Sistema de Gestión</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Overlay para cuando el menú está abierto -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+    
+    <!-- Menú Hamburguesa (lateral) -->
+    <aside class="mobile-sidebar" id="mobileSidebar">
+        <div class="sidebar-header">
+            <div class="logo-container">
+                <i class="fas fa-tint logo-icon"></i>
+                <div class="logo-text">
+                    <span class="logo-title">SABIX</span>
+                    <span class="logo-subtitle">Purificadora</span>
+                </div>
+            </div>
+            <button class="close-menu" id="closeMenu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" data-view="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-view="pos">
+                <i class="fas fa-cash-register"></i>
+                <span>Punto de Venta</span>
+            </a>
+            <a href="#" class="nav-item" data-view="orders">
+                <i class="fas fa-truck"></i>
+                <span>Pedidos</span>
+            </a>
+            <a href="#" class="nav-item" data-view="repartidores">
+                <i class="fas fa-users"></i>
+                <span>Repartidores</span>
+            </a>
+            <a href="#" class="nav-item" data-view="inventory">
+                <i class="fas fa-boxes"></i>
+                <span>Inventario</span>
+            </a>
+            <a href="#" class="nav-item" data-view="cortes">
+                <i class="fas fa-calculator"></i>
+                <span>Cortes de Caja</span>
+            </a>
+            <a href="#" class="nav-item" data-view="clientes">
+                <i class="fas fa-user-friends"></i>
+                <span>Clientes</span>
+            </a>
+            <a href="#" class="nav-item" data-view="reportes">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reportes</span>
+            </a>
+        </nav>
+        
+        <div class="user-info">
+            <i class="fas fa-user-circle"></i>
+            <div>
+                <div class="user-name">Administrador</div>
+                <div class="user-role">Admin Principal</div>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-bar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo-mobile">
+                <i class="fas fa-tint"></i>
+                <span>SABIX Purificadora</span>
+            </div>
+            <div class="top-bar-actions">
+                <span class="date-time" id="dateTime"></span>
+                <button class="btn-notification">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+            </div>
+        </header>
+        
+        <div class="view-container" id="viewContainer">
+            <!-- Dashboard View -->
+            <div class="view active" id="dashboardView">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon pink">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Ventas Hoy</h3>
+                            <p class="stat-value" id="ventasHoy">$12,450</p>
+                            <span class="stat-change positive">+15%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Entregas</h3>
+                            <p class="stat-value" id="entregasCount">28</p>
+                            <span class="stat-change">vs 24 ayer</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Clientes Activos</h3>
+                            <p class="stat-value" id="clientesCount">342</p>
+                            <span class="stat-change positive">+12</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon beige">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Garrafones</h3>
+                            <p class="stat-value" id="garrafonesCount">1,284</p>
+                            <span class="stat-change">en circulación</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h2>Actividad Reciente</h2>
+                    <div class="activity-list" id="activityList"></div>
+                </div>
+            </div>
+            
+            <!-- POS View -->
+            <div class="view" id="posView">
+                <h2>Punto de Venta</h2>
+                <div class="pos-container">
+                    <div class="pos-products">
+                        <div class="product-grid" id="productGrid"></div>
+                    </div>
+                    <div class="pos-cart">
+                        <h3>Carrito de Compras</h3>
+                        <div id="cartItems" class="cart-items"></div>
+                        <div class="cart-total">
+                            <span>Total:</span>
+                            <strong id="cartTotal">$0.00</strong>
+                        </div>
+                        <button class="btn-primary" id="checkoutBtn" style="width: 100%; margin-top: 1rem;">
+                            <i class="fas fa-check"></i> Finalizar Venta
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Orders View -->
+            <div class="view" id="ordersView">
+                <div class="view-header">
+                    <h2>Gestión de Pedidos</h2>
+                    <button class="btn-primary" id="newOrderBtn">
+                        <i class="fas fa-plus"></i> Nuevo Pedido
+                    </button>
+                </div>
+                <div class="orders-list" id="ordersList"></div>
+            </div>
+            
+            <!-- Repartidores View -->
+            <div class="view" id="repartidoresView">
+                <div class="view-header">
+                    <h2>Repartidores y Rutas</h2>
+                    <button class="btn-primary">
+                        <i class="fas fa-plus"></i> Asignar Ruta
+                    </button>
+                </div>
+                <div class="repartidores-grid" id="repartidoresGrid"></div>
+            </div>
+            
+            <!-- Inventory View -->
+            <div class="view" id="inventoryView">
+                <h2>Control de Inventario</h2>
+                <div class="inventory-table-container">
+                    <table class="inventory-table" id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Stock Actual</th>
+                                <th>Precio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Cortes View -->
+            <div class="view" id="cortesView">
+                <h2>Cortes de Caja</h2>
+                <div class="cortes-container">
+                    <div class="corte-card">
+                        <h3>Abrir Caja</h3>
+                        <input type="number" id="montoInicial" placeholder="Monto inicial" class="form-input">
+                        <button class="btn-success" id="openCashierBtn">Abrir Caja</button>
+                    </div>
+                    <div class="corte-info" id="cashierInfo">
+                        <p><strong>Estado:</strong> <span id="cashierStatus">Cerrada</span></p>
+                        <p><strong>Monto Inicial:</strong> <span id="initialAmount">$0</span></p>
+                        <p><strong>Ventas:</strong> <span id="salesAmount">$0</span></p>
+                        <p><strong>Total Esperado:</strong> <span id="expectedTotal">$0</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Clientes View -->
+            <div class="view" id="clientesView">
+                <div class="view-header">
+                    <h2>Clientes</h2>
+                    <input type="text" placeholder="Buscar cliente..." class="search-input" id="clientSearch">
+                </div>
+                <div class="clientes-list" id="clientesList"></div>
+            </div>
+            
+            <!-- Reportes View -->
+            <div class="view" id="reportesView">
+                <h2>Reportes</h2>
+                <div class="report-filters">
+                    <select id="reportType" class="form-select">
+                        <option value="ventas">Ventas por día</option>
+                        <option value="productos">Productos más vendidos</option>
+                        <option value="repartidores">Eficiencia repartidores</option>
+                    </select>
+                    <button class="btn-primary" id="generateReportBtn">Generar Reporte</button>
+                </div>
+                <div id="reportContent" class="report-content"></div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal para Nuevo Pedido -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nuevo Pedido</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <select id="clientSelect" class="form-select">
+                    <option value="">Seleccionar cliente</option>
+                </select>
+                <select id="productSelect" class="form-select">
+                    <option value="">Seleccionar producto</option>
+                </select>
+                <input type="number" id="productQuantity" placeholder="Cantidad" class="form-input">
+                <button id="addProductBtn" class="btn-secondary">Agregar Producto</button>
+                <div id="orderProductsList"></div>
+                <button id="saveOrderBtn" class="btn-primary">Guardar Pedido</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
